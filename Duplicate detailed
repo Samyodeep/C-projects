@@ -1,0 +1,47 @@
+#include <stdio.h>
+int main()
+{
+    int a[100], temp_arr[100];
+    int n, i, j, k = 0, flag = 0, found;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter element %d: ", i+1);
+        scanf("%d", &a[i]);
+    }
+
+    for(i = 0; i < n; i++)
+        for(j = i + 1; j < n; j++)
+            if(a[i] == a[j])
+            {
+                found = 0;
+                for(int l = 0; l < k; l++)
+                    if(temp_arr[l] == a[i])
+                    {
+                        found = 1;
+                        break;
+                    }
+
+                if(found == 0)
+                {
+                    temp_arr[k] = a[i];
+                    k++;
+                    flag = 1;
+                }
+
+                break;
+            }
+
+    if(flag == 1)
+    {
+        printf("Duplicate values are: ");
+        for(i = 0; i < k; i++)
+            printf("%d ", temp_arr[i]);
+    }
+    else
+        printf("No duplicate values found.");
+    return 0;
+}
