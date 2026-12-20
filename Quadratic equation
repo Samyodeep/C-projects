@@ -1,0 +1,51 @@
+#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+    float a, b, c, d, root1, root2, real, img;
+
+    printf("Enter the coefficient of x^2 (value of a): ");
+    scanf("%f", &a);
+
+    printf("Enter the coefficient of x (value of b): ");
+    scanf("%f", &b);
+
+    printf("Enter the value of constant (c): ");
+    scanf("%f", &c);
+
+    if(a == 0)
+        printf("Not a quadratic equation!");
+    else
+    {
+        printf("The Quadratic equation is : %.0f(x^2) + %.0fx + %.0f\n", a, b, c);
+        d = b*b - 4*a*c;
+        if(d == 0)
+        {
+            root1 = -b / (2*a);
+
+            printf("Roots are real and equal.\n");
+            printf("Root1 = Root2 = %.2f", root1);
+        }
+        else if(d > 0)
+        {
+            root1 = (-b + sqrt(d)) / (2*a);
+            root2 = (-b - sqrt(d)) / (2*a);
+
+            printf("Roots are real and unequal.\n");
+            printf("Root1 = %.2f\n", root1);
+            printf("Root2 = %.2f", root2);
+        }
+        else
+        {
+            real = -b / (2*a);
+            img = sqrt(-d) / (2*a);
+
+            printf("Roots are imaginary (complex).\n");
+            printf("Root1 = %.2f + %.2fi\n", real, img);
+            printf("Root2 = %.2f - %.2fi", real, img);
+        }
+    }
+
+    return 0;
+}
